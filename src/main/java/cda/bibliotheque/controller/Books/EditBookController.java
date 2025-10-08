@@ -13,7 +13,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 
-public class EditBooksController {
+public class EditBookController {
     private final ObjectProperty<Book> book = new SimpleObjectProperty<>();
     private final BookDAO bookDAO = new BookDAO();
 
@@ -47,7 +47,7 @@ public class EditBooksController {
         });
     }
 
-    public EditBooksController() {
+    public EditBookController() {
     }
 
     public void setBook(Book book) {

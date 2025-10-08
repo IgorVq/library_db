@@ -24,14 +24,15 @@
             <Insets top="46.0" />
          </padding>
       </TableView>
-      <AnchorPane layoutX="25.0" layoutY="11.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="11.0">
+      <AnchorPane layoutX="1.0" layoutY="11.0" prefHeight="27.0" prefWidth="600.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="11.0">
          <children>
-            <Button layoutX="439.0" mnemonicParsing="false" onAction="#switchToCreate" prefHeight="26.0" prefWidth="126.0" text="Ajouter" />
-            <Label layoutY="2.0" text="Livres">
+            <Button layoutX="439.0" mnemonicParsing="false" onAction="#switchToCreate" prefHeight="26.0" prefWidth="126.0" text="Ajouter" AnchorPane.rightAnchor="5.0" />
+            <Label layoutX="253.0" layoutY="2.0" text="Livres">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
+            <Button layoutY="1.0" mnemonicParsing="false" onAction="#switchToMenu" text="Menu" AnchorPane.leftAnchor="5.0" />
          </children>
       </AnchorPane>
    </children>

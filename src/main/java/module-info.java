@@ -6,5 +6,6 @@ module cda.bibliotheque {
     opens cda.bibliotheque.controller to javafx.fxml;
     opens cda.bibliotheque.controller.Authors to javafx.fxml;
     opens cda.bibliotheque.controller.Books to javafx.fxml;
+    opens cda.bibliotheque.controller.Editors to javafx.fxml;
     exports cda.bibliotheque;
 }

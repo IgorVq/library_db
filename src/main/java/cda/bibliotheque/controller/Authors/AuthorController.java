@@ -11,15 +11,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
-import javafx.stage.Stage;
 
 public class AuthorController {
     @FXML
@@ -61,9 +58,6 @@ public class AuthorController {
                         editAuthorController.setAuthor(authorToEdit);
 
                         App.getScene().setRoot(parent);
-                        // Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                        // stage.setScene(new Scene(parent));
-                        // stage.show();
                     } catch (IOException e) {
                         System.err.println("Erreur lors du chargement de la vue d'édition : " + e.getMessage());
                     }
@@ -96,5 +90,9 @@ public class AuthorController {
 
     @FXML private void switchToCreate() throws IOException {
         App.setRoot("authors/createAuthor");
+    }
+
+    @FXML private void switchToMenu() throws IOException {
+        App.setRoot("primary");
     }
 }

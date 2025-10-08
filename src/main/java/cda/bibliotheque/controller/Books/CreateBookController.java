@@ -11,7 +11,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 
-public class CreateBooksController {
+public class CreateBookController {
 
     @FXML
     private DatePicker inputReleaseDate;

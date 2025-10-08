@@ -16,4 +16,9 @@ public class PrimaryController {
     private void switchToBooks() throws IOException {
         App.setRoot("books/books");
     }
+
+    @FXML
+    private void switchToEditors() throws IOException {
+        App.setRoot("editors/editors");
+    }
 }

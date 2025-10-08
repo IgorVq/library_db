@@ -4,9 +4,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 import cda.bibliotheque.App;
-import cda.bibliotheque.dao.AuthorDAO;
 import cda.bibliotheque.dao.BookDAO;
-import cda.bibliotheque.modele.Author;
 import cda.bibliotheque.modele.Book;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -14,15 +12,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
-import javafx.stage.Stage;
 
 public class BookController {
     @FXML
@@ -60,13 +55,10 @@ public class BookController {
                         FXMLLoader loader = new FXMLLoader(App.class.getResource("books/editBook.fxml"));
                         Parent parent = loader.load();
 
-                        EditBooksController editBookController = loader.getController();
+                        EditBookController editBookController = loader.getController();
                         editBookController.setBook(bookToEdit);
 
                         App.getScene().setRoot(parent);
-                        // Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                        // stage.setScene(new Scene(parent));
-                        // stage.show();
                     } catch (IOException e) {
                         System.err.println("Erreur lors du chargement de la vue d'édition : " + e.getMessage());
                     }
@@ -99,5 +91,9 @@ public class BookController {
 
     @FXML private void switchToCreate() throws IOException {
         App.setRoot("books/createBook");
+    }
+
+    @FXML private void switchToMenu() throws IOException {
+        App.setRoot("primary");
     }
 }
