@@ -26,13 +26,6 @@ public class Book {
         this.available = available;
     }
 
-    public Book(int id, String title, String author, Date releaseDate, Boolean available) {
-        this.id = id;
-        this.title = title;
-        this.releaseDate = ((java.sql.Date) releaseDate).toLocalDate();
-        this.available = available;
-    }
-
     public int getId() {
         return id;
     }

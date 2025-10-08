@@ -11,6 +11,7 @@
       <Button fx:id="primaryButton" onAction="#switchToAuthors" text="Auteurs" />
       <Button fx:id="primaryButton1" layoutX="67.0" layoutY="67.0" onAction="#switchToBooks" text="Livres" />
       <Button fx:id="primaryButton11" layoutX="72.0" layoutY="113.0" onAction="#switchToEditors" text="Editeurs" />
+      <Button fx:id="primaryButton111" layoutX="66.0" layoutY="159.0" onAction="#switchToClients" text="Clients" />
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

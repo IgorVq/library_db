@@ -23,12 +23,6 @@ public class Editor {
         this.creationDate = ((java.sql.Date) creationDate).toLocalDate();
     }
 
-    public Editor(int id, String label, String author, Date creationDate) {
-        this.id = id;
-        this.label = label;
-        this.creationDate = ((java.sql.Date) creationDate).toLocalDate();
-    }
-
     public int getId() {
         return id;
     }
