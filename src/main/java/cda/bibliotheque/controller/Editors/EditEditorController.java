@@ -30,6 +30,10 @@ public class EditEditorController {
         App.setRoot("editors/editors");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("editors/editors");
+    }
+
     @FXML
     public void initialize() {
         editor.addListener((obs, oldEditor, newEditor) -> {

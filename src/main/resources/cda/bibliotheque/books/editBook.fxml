@@ -6,6 +6,7 @@
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -29,11 +30,15 @@
       <Label prefHeight="17.0" prefWidth="105.0" text="Date de sortie" />
       <DatePicker fx:id="inputReleaseDate" prefHeight="26.0" prefWidth="557.0" promptText="Selectionner la date de sortie" />
       <CheckBox fx:id="inputAvailable" mnemonicParsing="false" text="Disponible" />
-      <Button mnemonicParsing="false" onAction="#submit" prefHeight="26.0" prefWidth="557.0" text="Modifier" textAlignment="CENTER">
+      <AnchorPane>
+         <children>
+            <Button mnemonicParsing="false" onAction="#submit" prefHeight="26.0" prefWidth="445.0" text="Créer" textAlignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
+            <Button layoutY="36.0" mnemonicParsing="false" onAction="#abort" prefHeight="26.0" prefWidth="99.0" text="Annuler" textAlignment="CENTER" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+         </children>
          <VBox.margin>
-            <Insets top="27.0" />
+            <Insets top="17.0" />
          </VBox.margin>
-      </Button>
+      </AnchorPane>
    </children>
    <padding>
       <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />

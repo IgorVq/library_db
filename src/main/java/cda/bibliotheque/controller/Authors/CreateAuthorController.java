@@ -34,4 +34,8 @@ public class CreateAuthorController {
         App.setRoot("authors/authors");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("authors/authors");
+    }
+
 }

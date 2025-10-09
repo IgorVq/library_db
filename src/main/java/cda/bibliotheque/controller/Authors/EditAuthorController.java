@@ -35,6 +35,10 @@ public class EditAuthorController {
         App.setRoot("authors/authors");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("authors/authors");
+    }
+
     @FXML
     public void initialize() {
         author.addListener((obs, oldAuthor, newAuthor) -> {

@@ -34,4 +34,8 @@ public class CreateBookController {
         App.setRoot("books/books");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("books/books");
+    }
+
 }

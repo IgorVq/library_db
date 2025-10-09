@@ -32,4 +32,8 @@ public class CreateClientController {
         App.setRoot("clients/clients");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("clients/clients");
+    }
+
 }

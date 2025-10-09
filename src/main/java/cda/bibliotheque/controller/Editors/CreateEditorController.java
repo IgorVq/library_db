@@ -28,4 +28,8 @@ public class CreateEditorController {
         App.setRoot("editors/editors");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("editors/editors");
+    }
+
 }

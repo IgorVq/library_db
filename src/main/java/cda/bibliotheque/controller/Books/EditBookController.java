@@ -36,6 +36,10 @@ public class EditBookController {
         App.setRoot("books/books");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("books/books");
+    }
+
     @FXML
     public void initialize() {
         book.addListener((obs, oldBook, newBook) -> {

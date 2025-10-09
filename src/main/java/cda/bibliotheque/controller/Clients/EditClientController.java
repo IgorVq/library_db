@@ -33,6 +33,10 @@ public class EditClientController {
         App.setRoot("clients/clients");
     }
 
+    @FXML private void abort() throws IOException {
+        App.setRoot("clients/clients");
+    }
+
     @FXML
     public void initialize() {
         client.addListener((obs, oldClient, newClient) -> {
