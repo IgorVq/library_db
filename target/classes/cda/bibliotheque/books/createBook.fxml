@@ -5,12 +5,13 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="325.0" prefWidth="600.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.bibliotheque.controller.Books.CreateBookController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="388.0" prefWidth="600.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cda.bibliotheque.controller.Books.CreateBookController">
    <children>
       <Label alignment="CENTER" prefHeight="17.0" prefWidth="566.0" text="Création d'un livre" textAlignment="CENTER">
          <font>
@@ -29,6 +30,8 @@
       </TextField>
       <Label prefHeight="17.0" prefWidth="105.0" text="Date de sortie" />
       <DatePicker fx:id="inputReleaseDate" prefHeight="26.0" prefWidth="557.0" promptText="Selectionner la date de sortie" />
+      <Label text="Auteur(s)" />
+   <ListView fx:id="inputAuthors" prefHeight="200.0" prefWidth="200.0" />
       <CheckBox fx:id="inputAvailable" mnemonicParsing="false" text="Disponible" />
       <AnchorPane>
          <children>

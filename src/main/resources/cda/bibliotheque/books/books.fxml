@@ -15,6 +15,7 @@
           <TableColumn fx:id="colTitle" prefWidth="209.5" text="Titre" />
           <TableColumn fx:id="colReleaseDate" editable="false" prefWidth="168.0" text="Date de sortie" />
             <TableColumn fx:id="colAvailable" prefWidth="192.0" text="DIsponible" />
+            <TableColumn fx:id="colAuthor" prefWidth="192.0" text="Auteur" />
             <TableColumn fx:id="colActions" prefWidth="192.0" text="Actions" />
         </columns>
         <columnResizePolicy>

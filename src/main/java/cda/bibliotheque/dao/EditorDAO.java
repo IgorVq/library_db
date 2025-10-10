@@ -7,10 +7,13 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
+import cda.bibliotheque.modele.Book;
 import cda.bibliotheque.modele.Editor;
 
 public class EditorDAO {
     private Connection connection;
+    private final DistributeDAO distributeDAO = new DistributeDAO();
 
     public EditorDAO() {
         this.connection = DatabaseConnection.getConnection();
@@ -23,10 +26,12 @@ public class EditorDAO {
         try (Statement stmt = connection.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
             while (rs.next()) {
+                List<Book> books = distributeDAO.getBooksByEditor(rs.getInt("id"));
                 editors.add(new Editor(
                     rs.getInt("id"),
                     rs.getString("label"),
-                    rs.getDate("created_at")
+                    rs.getDate("created_at"),
+                    books
                 ));
             }
         } catch (SQLException e) {

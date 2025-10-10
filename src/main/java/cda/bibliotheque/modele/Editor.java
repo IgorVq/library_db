@@ -1,12 +1,15 @@
 package cda.bibliotheque.modele;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class Editor {
     private int id;
     private String label;
     private LocalDate creationDate;
+    private List<Book> booksDistribute = new ArrayList<>();
 
     public Editor() {
     }
@@ -21,6 +24,13 @@ public class Editor {
         this.id = id;
         this.label = label;
         this.creationDate = ((java.sql.Date) creationDate).toLocalDate();
+    }
+
+    public Editor(int id, String label, Date creationDate, List<Book> booksDistribute) {
+        this.id = id;
+        this.label = label;
+        this.creationDate = ((java.sql.Date) creationDate).toLocalDate();
+        this.booksDistribute = booksDistribute;
     }
 
     public int getId() {
@@ -45,5 +55,13 @@ public class Editor {
 
     public void setCreationDate(LocalDate creationDate) {
         this.creationDate = creationDate;
+    }
+
+    public void setBooksDistribute(List<Book> booksDistribute) {
+        this.booksDistribute = booksDistribute;
+    }
+
+    public List<Book> getBooksDistribute() {
+        return booksDistribute;
     }
 }

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import cda.bibliotheque.modele.Author;
+import cda.bibliotheque.modele.Book;
 
 public class AuthorDAO {
     private Connection connection;
@@ -82,5 +83,29 @@ public class AuthorDAO {
         } catch (SQLException e) {
             System.err.println("Failed to delete author: " + e.getMessage());
         }
+    }
+
+    public List<Author> getAuthorByBook(int bookId) {
+        List<Author> authors = new ArrayList<>();
+        String query = "SELECT a.id, a.lastname, a.firstname, a.born_at " +
+                       "FROM author a " +
+                       "INNER JOIN writes w ON a.id = w.author_id " +
+                       "WHERE w.book_id = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+            stmt.setInt(1, bookId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                authors.add(new Author(
+                    rs.getInt("id"),
+                    rs.getString("lastname"),
+                    rs.getString("firstname"),
+                    rs.getDate("born_at")
+                ));
+            }
+        } catch (SQLException e) {
+            System.err.println("Failed to retrieve authors for the book: " + e.getMessage());
+        }
+        return authors;
     }
 }

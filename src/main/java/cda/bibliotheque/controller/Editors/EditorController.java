@@ -8,6 +8,7 @@ import cda.bibliotheque.dao.EditorDAO;
 import cda.bibliotheque.modele.Editor;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -31,7 +32,7 @@ public class EditorController {
     @FXML
     private TableColumn<Editor, Void> colActions;
 
-    private final ObservableList<Editor> editorList = javafx.collections.FXCollections.observableArrayList();
+    private final ObservableList<Editor> editorList = FXCollections.observableArrayList();
     private final EditorDAO editorDAO = new EditorDAO();
 
     @FXML

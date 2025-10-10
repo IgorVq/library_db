@@ -30,6 +30,10 @@ public class Author {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getLastname() {
         return lastname;
     }
@@ -60,6 +64,26 @@ public class Author {
 
     public void setBorn_at(Date born_at) {
         this.born_at = ((java.sql.Date) born_at).toLocalDate();
+    }
+
+    public String toStringAuthor(Author author) {
+        return author.getFirstname() + " " + author.getLastname();
+    }
+
+    @Override
+    public String toString() {
+        return firstname + " " + lastname;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Author other = (Author) obj;
+        return this.id == other.id; // ou compare le nom si pas d'id
     }
 
 }

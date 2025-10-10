@@ -14,6 +14,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -30,6 +31,9 @@ public class BookController {
     private TableColumn<Book, String> colTitle;
 
     @FXML
+    private TableColumn<Book, String> colAuthor;
+
+    @FXML
     private TableColumn<Book, Boolean> colAvailable;
 
     @FXML
@@ -42,7 +46,35 @@ public class BookController {
     public void initialize() {
         colTitle.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTitle()));
         colReleaseDate.setCellValueFactory(cell -> new SimpleObjectProperty<LocalDate>(cell.getValue().getReleaseDate()));
-        colAvailable.setCellValueFactory(cell -> new SimpleBooleanProperty(cell.getValue().getAvailable()));
+        colAvailable.setCellFactory(cell -> new TableCell<>() {
+            CheckBox checkBox = new CheckBox("");
+
+            {
+                checkBox.selectedProperty().addListener((obs, oldValue, newValue) -> {
+                    int index = getIndex();
+                    Book bookToEdit = booksTable.getItems().get(index);
+                    bookToEdit.setAvailable(newValue);
+                    bookDAO.updateBook(bookToEdit);
+                });
+
+            }
+
+            @Override
+            protected void updateItem(Boolean item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    Book book = getTableRow().getItem();
+                    if (book != null) {
+                        checkBox.setSelected(book.getAvailable());
+                    }
+                    setGraphic(checkBox);
+                }
+            }
+
+        });
+        colAuthor.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().toStringAuthors()));
         colActions.setCellFactory(cell -> new TableCell<>() {
             private final Button buttonEdit = new Button("Modifier");
             private final Button buttonDelete = new Button("Supprimer");
